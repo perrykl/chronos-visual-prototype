@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>Chronos · Галерея UI-02</title>
+    <meta
+      name="description"
+      content="Галерея восьми скриншотов визуального прототипа Chronos 2.0: Главная, Питание, Календарь в тёмной и светлой теме."
+    />
+    <style>
+      :root {
+        --bg: #0b0d12;
+        --bg-soft: #0e1118;
+        --card: #131722;
+        --card-hover: #171c29;
+        --line: rgba(255, 255, 255, 0.08);
+        --line-strong: rgba(255, 255, 255, 0.14);
+        --text: #eef1f7;
+        --muted: #98a1b3;
+        --faint: #6c7488;
+        --violet: #a78bfa;
+        --violet-strong: #8b5cf6;
+        --violet-soft: rgba(139, 92, 246, 0.16);
+        --amber: #fbbf24;
+        --radius: 18px;
+        --max: 1240px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background:
+          radial-gradient(1100px 700px at 12% -10%, rgba(139, 92, 246, 0.16), transparent 60%),
+          radial-gradient(900px 600px at 100% 0%, rgba(56, 189, 248, 0.08), transparent 55%),
+          var(--bg);
+        color: var(--text);
+        font-family: "Inter", "SF Pro Display", -apple-system, "Segoe UI", system-ui, sans-serif;
+        font-size: 16px;
+        line-height: 1.5;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .page {
+        width: min(100% - 40px, var(--max));
+        margin: 0 auto;
+        padding: 56px 0 64px;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 48px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--text);
+        text-decoration: none;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+      }
+
+      .brand svg {
+        display: block;
+      }
+
+      .topbar__nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .chip-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 14px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.02);
+        color: var(--muted);
+        font-size: 13px;
+        text-decoration: none;
+        transition: color 0.2s, border-color 0.2s, background 0.2s;
+      }
+
+      .chip-link:hover,
+      .chip-link:focus-visible {
+        color: var(--text);
+        border-color: var(--line-strong);
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .hero {
+        max-width: 780px;
+        margin-bottom: 40px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0 0 18px;
+        padding: 6px 12px;
+        border: 1px solid rgba(167, 139, 250, 0.3);
+        border-radius: 999px;
+        background: var(--violet-soft);
+        color: var(--violet);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow__dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: currentColor;
+        box-shadow: 0 0 12px currentColor;
+      }
+
+      h1 {
+        margin: 0 0 16px;
+        font-size: clamp(34px, 5vw, 56px);
+        font-weight: 600;
+        line-height: 1.05;
+        letter-spacing: -0.035em;
+      }
+
+      h1 span {
+        color: var(--violet);
+      }
+
+      .lead {
+        margin: 0;
+        max-width: 640px;
+        color: var(--muted);
+        font-size: 17px;
+      }
+
+      .metrics {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 24px;
+      }
+
+      .metric {
+        padding: 7px 12px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.02);
+        color: var(--faint);
+        font-size: 12.5px;
+      }
+
+      .metric strong {
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      .filters {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        margin-bottom: 22px;
+        padding-bottom: 18px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .filters__group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .filter {
+        appearance: none;
+        padding: 8px 15px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: transparent;
+        color: var(--muted);
+        font: inherit;
+        font-size: 13px;
+        cursor: pointer;
+        transition: color 0.2s, border-color 0.2s, background 0.2s;
+      }
+
+      .filter:hover {
+        color: var(--text);
+        border-color: var(--line-strong);
+      }
+
+      .filter[aria-pressed="true"] {
+        border-color: rgba(167, 139, 250, 0.45);
+        background: var(--violet-soft);
+        color: var(--violet);
+      }
+
+      .filter:focus-visible,
+      .chip-link:focus-visible,
+      .shot__preview:focus-visible,
+      .shot__link:focus-visible {
+        outline: 2px solid var(--violet);
+        outline-offset: 3px;
+      }
+
+      .filters__count {
+        color: var(--faint);
+        font-size: 13px;
+      }
+
+      .filters__count strong {
+        color: var(--muted);
+        font-weight: 600;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+        gap: 20px;
+      }
+
+      .shot {
+        margin: 0;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--card);
+        overflow: hidden;
+        transition: border-color 0.25s, background 0.25s, transform 0.25s;
+      }
+
+      .shot:hover {
+        border-color: var(--line-strong);
+        background: var(--card-hover);
+        transform: translateY(-2px);
+      }
+
+      .shot[hidden] {
+        display: none;
+      }
+
+      .shot__preview {
+        position: relative;
+        display: block;
+        height: 360px;
+        overflow: hidden;
+        background: var(--bg-soft);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .shot__preview img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top center;
+        transition: opacity 0.25s;
+      }
+
+      .shot__preview:hover img {
+        opacity: 0.82;
+      }
+
+      .shot__preview::after {
+        content: "";
+        position: absolute;
+        inset: auto 0 0;
+        height: 90px;
+        background: linear-gradient(to top, rgba(11, 13, 18, 0.85), transparent);
+        pointer-events: none;
+      }
+
+      .shot__zoom {
+        position: absolute;
+        right: 12px;
+        bottom: 12px;
+        z-index: 1;
+        padding: 7px 11px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 999px;
+        background: rgba(11, 13, 18, 0.72);
+        backdrop-filter: blur(8px);
+        color: var(--text);
+        font-size: 12px;
+        font-weight: 500;
+        opacity: 0;
+        transform: translateY(4px);
+        transition: opacity 0.2s, transform 0.2s;
+      }
+
+      .shot__preview:hover .shot__zoom,
+      .shot__preview:focus-visible .shot__zoom {
+        opacity: 1;
+        transform: none;
+      }
+
+      .shot__meta {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 16px 16px;
+      }
+
+      .shot__name {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+
+      .shot__sub {
+        margin: 3px 0 0;
+        color: var(--faint);
+        font-size: 12px;
+      }
+
+      .shot__side {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 9px;
+        border-radius: 999px;
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        white-space: nowrap;
+      }
+
+      .badge--dark {
+        border: 1px solid rgba(167, 139, 250, 0.3);
+        background: var(--violet-soft);
+        color: var(--violet);
+      }
+
+      .badge--light {
+        border: 1px solid rgba(251, 191, 36, 0.3);
+        background: rgba(251, 191, 36, 0.12);
+        color: var(--amber);
+      }
+
+      .badge__dot {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: currentColor;
+      }
+
+      .shot__link {
+        color: var(--muted);
+        font-size: 12px;
+        text-decoration: none;
+        border-bottom: 1px solid transparent;
+        transition: color 0.2s, border-color 0.2s;
+      }
+
+      .shot__link:hover {
+        color: var(--text);
+        border-color: currentColor;
+      }
+
+      .footer {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 48px;
+        padding-top: 22px;
+        border-top: 1px solid var(--line);
+        color: var(--faint);
+        font-size: 13px;
+      }
+
+      .footer a {
+        color: var(--muted);
+        text-decoration: none;
+        border-bottom: 1px solid var(--line-strong);
+      }
+
+      .footer a:hover {
+        color: var(--text);
+      }
+
+      @media (max-width: 640px) {
+        .page {
+          width: min(100% - 28px, var(--max));
+          padding-top: 32px;
+        }
+
+        .topbar {
+          margin-bottom: 32px;
+        }
+
+        .shot__preview {
+          height: 300px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          transition: none !important;
+          animation: none !important;
+        }
+
+        .shot:hover {
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <a class="brand" href="./index.html" aria-label="Chronos — на главную прототипа">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3a9 9 0 1 0 9 9" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" />
+            <path d="M12 7v5l3.5 2" stroke="#eef1f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          Chronos
+        </a>
+        <nav class="topbar__nav" aria-label="Ссылки">
+          <a class="chip-link" href="./index.html">Прототип ↗</a>
+          <a class="chip-link" href="https://github.com/perrykl/chronos-visual-prototype">Репозиторий ↗</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="title">
+          <p class="eyebrow"><span class="eyebrow__dot"></span>UI-02 · Visual review</p>
+          <h1 id="title">Галерея прототипов <span>2.0</span></h1>
+          <p class="lead">
+            Восемь эталонных снимков визуальной концепции Chronos 2.0: Главная, Питание и Календарь
+            в тёмной и светлой теме. Нажмите на снимок, чтобы открыть оригинал в полном размере.
+          </p>
+          <div class="metrics" aria-label="Сводка">
+            <span class="metric"><strong>8</strong> снимков</span>
+            <span class="metric"><strong>3</strong> экрана</span>
+            <span class="metric"><strong>2</strong> темы</span>
+            <span class="metric">Ширина оригинала <strong>990 px</strong></span>
+          </div>
+        </section>
+
+        <section aria-labelledby="gallery-title">
+          <h2 id="gallery-title" class="visually-hidden" style="position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Все скриншоты</h2>
+
+          <div class="filters">
+            <div class="filters__group" role="group" aria-label="Фильтр по теме">
+              <button class="filter" type="button" data-filter="all" aria-pressed="true">Все · 8</button>
+              <button class="filter" type="button" data-filter="dark" aria-pressed="false">Тёмная · 5</button>
+              <button class="filter" type="button" data-filter="light" aria-pressed="false">Светлая · 3</button>
+            </div>
+            <p class="filters__count"><strong id="visible-count">8</strong> из 8 снимков</p>
+          </div>
+
+          <div class="grid" id="grid">
+            <figure class="shot" data-theme="dark">
+              <a class="shot__preview" href="screenshots/home-dark.png" target="_blank" rel="noopener" aria-label="Открыть оригинал: Главная, тёмная тема">
+                <img src="screenshots/home-dark.png" width="990" height="1641" alt="Экран «Главная» в тёмной теме" loading="lazy" />
+                <span class="shot__zoom">Открыть оригинал ↗</span>
+              </a>
+              <figcaption class="shot__meta">
+                <div>
+                  <p class="shot__name">Главная</p>
+                  <p class="shot__sub">Personal Space · 990 × 1641</p>
+                </div>
+                <div class="shot__side">
+                  <span class="badge badge--dark"><span class="badge__dot"></span>Тёмная</span>
+                  <a class="shot__link" href="screenshots/home-dark.png" target="_blank" rel="noopener">Оригинал ↗</a>
+                </div>
+              </figcaption>
+            </figure>
+
+            <figure class="shot" data-theme="light">
+              <a class="shot__preview" href="screenshots/home-light.png" target="_blank" rel="noopener" aria-label="Открыть оригинал: Главная, светлая тема">
+                <img src="screenshots/home-light.png" width="990" height="1641" alt="Экран «Главная» в светлой теме" loading="lazy" />
+                <span class="shot__zoom">Открыть оригинал ↗</span>
+              </a>
+              <figcaption class="shot__meta">
+                <div>
+                  <p class="shot__name">Главная</p>
+                  <p class="shot__sub">Personal Space · 990 × 1641</p>
+                </div>
+                <div class="shot__side">
+                  <span class="badge badge--light"><span class="badge__dot"></span>Светлая</span>
+                  <a class="shot__link" href="screenshots/home-light.png" target="_blank" rel="noopener">Оригинал ↗</a>
+                </div>
+              </figcaption>
+            </figure>
+
+            <figure class="shot" data-theme="dark">
+              <a class="shot__preview" href="screenshots/nutrition-dark.png" target="_blank" rel="noopener" aria-label="Открыть оригинал: Питание, тёмная тема">
+                <img src="screenshots/nutrition-dark.png" width="990" height="2722" alt="Экран «Питание» в тёмной теме" loading="lazy" />
+                <span class="shot__zoom">Открыть оригинал ↗</span>
+              </a>
+              <figcaption class="shot__meta">
+                <div>
+                  <p class="shot__name">Питание</p>
+                  <p class="shot__sub">Nutrition Workspace · 990 × 2722</p>
+                </div>
+                <div class="shot__side">
+                  <span class="badge badge--dark"><span class="badge__dot"></span>Тёмная</span>
+                  <a class="shot__link" href="screenshots/nutrition-dark.png" target="_blank" rel="noopener">Оригинал ↗</a>
+                </div>
+              </figcaption>
+            </figure>
+
+            <figure class="shot" data-theme="light">
+              <a class="shot__preview" href="screenshots/nutrition-light.png" target="_blank" rel="noopener" aria-label="Открыть оригинал: Питание, светлая тема">
+                <img src="screenshots/nutrition-light.png" width="990" height="2722" alt="Экран «Питание» в светлой теме" loading="lazy" />
+                <span class="shot__zoom">Открыть оригинал ↗</span>
+              </a>
+              <figcaption class="shot__meta">
+                <div>
+                  <p class="shot__name">Питание</p>
+                  <p class="shot__sub">Nutrition Workspace · 990 × 2722</p>
+                </div>
+                <div class="shot__side">
+                  <span class="badge badge--light"><span class="badge__dot"></span>Светлая</span>
+                  <a class="shot__link" href="screenshots/nutrition-light.png" target="_blank" rel="noopener">Оригинал ↗</a>
+                </div>
+              </figcaption>
+            </figure>
+
+            <figure class="shot" data-theme="dark">
+              <a class="shot__preview" href="screenshots/calendar-week-dark.png" target="_blank" rel="noopener" aria-label="Открыть оригинал: Календарь, неделя, тёмная тема">
+                <img src="screenshots/calendar-week-dark.png" width="990" height="1607" alt="Экран «Календарь», неделя, тёмная тема" loading="lazy" />
+                <span class="shot__zoom">Открыть оригинал ↗</span>
+              </a>
+              <figcaption class="shot__meta">
+                <div>
+                  <p class="shot__name">Календарь · Неделя</p>
+                  <p class="shot__sub">Calendar Workspace · 990 × 1607</p>
+                </div>
+                <div class="shot__side">
+                  <span class="badge badge--dark"><span class="badge__dot"></span>Тёмная</span>
+                  <a class="shot__link" href="screenshots/calendar-week-dark.png" target="_blank" rel="noopener">Оригинал ↗</a>
+                </div>
+              </figcaption>
+            </figure>
+
+            <figure class="shot" data-theme="light">
+              <a class="shot__preview" href="screenshots/calendar-week-light.png" target="_blank" rel="noopener" aria-label="Открыть оригинал: Календарь, неделя, светлая тема">
+                <img src="screenshots/calendar-week-light.png" width="990" height="1607" alt="Экран «Календарь», неделя, светлая тема" loading="lazy" />
+                <span class="shot__zoom">Открыть оригинал ↗</span>
+              </a>
+              <figcaption class="shot__meta">
+                <div>
+                  <p class="shot__name">Календарь · Неделя</p>
+                  <p class="shot__sub">Calendar Workspace · 990 × 1607</p>
+                </div>
+                <div class="shot__side">
+                  <span class="badge badge--light"><span class="badge__dot"></span>Светлая</span>
+                  <a class="shot__link" href="screenshots/calendar-week-light.png" target="_blank" rel="noopener">Оригинал ↗</a>
+                </div>
+              </figcaption>
+            </figure>
+
+            <figure class="shot" data-theme="dark">
+              <a class="shot__preview" href="screenshots/calendar-month-dark.png" target="_blank" rel="noopener" aria-label="Открыть оригинал: Календарь, месяц, тёмная тема">
+                <img src="screenshots/calendar-month-dark.png" width="990" height="1630" alt="Экран «Календарь», месяц, тёмная тема" loading="lazy" />
+                <span class="shot__zoom">Открыть оригинал ↗</span>
+              </a>
+              <figcaption class="shot__meta">
+                <div>
+                  <p class="shot__name">Календарь · Месяц</p>
+                  <p class="shot__sub">Calendar Workspace · 990 × 1630</p>
+                </div>
+                <div class="shot__side">
+                  <span class="badge badge--dark"><span class="badge__dot"></span>Тёмная</span>
+                  <a class="shot__link" href="screenshots/calendar-month-dark.png" target="_blank" rel="noopener">Оригинал ↗</a>
+                </div>
+              </figcaption>
+            </figure>
+
+            <figure class="shot" data-theme="dark">
+              <a class="shot__preview" href="screenshots/calendar-day-dark.png" target="_blank" rel="noopener" aria-label="Открыть оригинал: Календарь, день, тёмная тема">
+                <img src="screenshots/calendar-day-dark.png" width="990" height="1469" alt="Экран «Календарь», день, тёмная тема" loading="lazy" />
+                <span class="shot__zoom">Открыть оригинал ↗</span>
+              </a>
+              <figcaption class="shot__meta">
+                <div>
+                  <p class="shot__name">Календарь · День</p>
+                  <p class="shot__sub">Calendar Workspace · 990 × 1469</p>
+                </div>
+                <div class="shot__side">
+                  <span class="badge badge--dark"><span class="badge__dot"></span>Тёмная</span>
+                  <a class="shot__link" href="screenshots/calendar-day-dark.png" target="_blank" rel="noopener">Оригинал ↗</a>
+                </div>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>Chronos UI-02 · синтетические демо-данные · без Tauri, SQLite и реальных данных</span>
+        <span><a href="https://github.com/perrykl/chronos-visual-prototype">perrykl/chronos-visual-prototype</a></span>
+      </footer>
+    </div>
+
+    <script>
+      (() => {
+        const buttons = document.querySelectorAll("[data-filter]");
+        const shots = document.querySelectorAll(".shot");
+        const counter = document.getElementById("visible-count");
+
+        buttons.forEach((button) => {
+          button.addEventListener("click", () => {
+            const filter = button.dataset.filter;
+            buttons.forEach((candidate) => {
+              candidate.setAttribute("aria-pressed", String(candidate === button));
+            });
+            let visible = 0;
+            shots.forEach((shot) => {
+              const show = filter === "all" || shot.dataset.theme === filter;
+              shot.hidden = !show;
+              if (show) visible += 1;
+            });
+            counter.textContent = String(visible);
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
